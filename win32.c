@@ -602,6 +602,7 @@ enet_socket_send (ENetSocket socket,
         case WSAENETUNREACH:
         case WSAEHOSTDOWN:
         case WSAEHOSTUNREACH:
+        case WSAENOBUFS:
             return 0;
 
         default:
