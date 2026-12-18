@@ -222,7 +222,7 @@ enet_host_random_seed (void)
 
     gettimeofday (& timeVal, NULL);
 
-    return (timeVal.tv_sec * 1000) ^ (timeVal.tv_usec / 1000);
+    return (enet_uint32) ((timeVal.tv_sec * 1000) ^ (timeVal.tv_usec / 1000));
 }
 
 enet_uint32
@@ -232,7 +232,7 @@ enet_time_get (void)
 
     gettimeofday (& timeVal, NULL);
 
-    return timeVal.tv_sec * 1000 + timeVal.tv_usec / 1000 - timeBase;
+    return (enet_uint32) (timeVal.tv_sec * 1000 + timeVal.tv_usec / 1000 - timeBase);
 }
 
 void
@@ -242,7 +242,7 @@ enet_time_set (enet_uint32 newTimeBase)
 
     gettimeofday (& timeVal, NULL);
 
-    timeBase = timeVal.tv_sec * 1000 + timeVal.tv_usec / 1000 - newTimeBase;
+    timeBase = (enet_uint32) (timeVal.tv_sec * 1000 + timeVal.tv_usec / 1000 - newTimeBase);
 }
 
 #ifdef __APPLE__
@@ -671,7 +671,7 @@ enet_socket_send (ENetSocket socket,
     }
 
     msgHdr.msg_iov = (struct iovec *) buffers;
-    msgHdr.msg_iovlen = bufferCount;
+    msgHdr.msg_iovlen = (int) bufferCount;
 
     // We always send traffic from the same local address as we last received
     // from this peer to ensure it correctly recognizes our responses as
@@ -727,7 +727,7 @@ enet_socket_send (ENetSocket socket,
  #endif
     }
 
-    sentLength = sendmsg (socket, & msgHdr, MSG_NOSIGNAL);
+    sentLength = (int) sendmsg (socket, & msgHdr, MSG_NOSIGNAL);
 #endif
 
     if (sentLength == -1)
@@ -797,11 +797,11 @@ enet_socket_receive (ENetSocket socket,
     }
 
     msgHdr.msg_iov = (struct iovec *) buffers;
-    msgHdr.msg_iovlen = bufferCount;
+    msgHdr.msg_iovlen = (int) bufferCount;
     msgHdr.msg_control = controlBufData;
     msgHdr.msg_controllen = sizeof(controlBufData);
 
-    recvLength = recvmsg (socket, & msgHdr, MSG_NOSIGNAL);
+    recvLength = (int) recvmsg (socket, & msgHdr, MSG_NOSIGNAL);
 
     if (recvLength == -1)
     {
